@@ -1,38 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Payment Gateway Frontend Application
 
-## Getting Started
+A robust frontend implementation for a Payment Gateway interface built using Next.js 15, React 19, Tailwind CSS, and Zustand. 
 
-First, run the development server:
+## ✨ Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Real-time Card Validation**: Luhn algorithm validation for card numbers, expiry check, and CVV length/type formatting.
+- **Dynamic Card Preview**: Visual card representation that updates in real-time as you type.
+- **Simulated API Interaction**: End-to-end payment cycle handling success, failures, and network timeouts.
+- **Local Timeout Strategy**: Custom frontend 6-second request cancellation strategy if API doesn't respond.
+- **Retry Mechanism**: Allows users to retry failed/timed-out transactions without re-entering data.
+- **Persistent Transaction History**: Stores the full history of transactions locally using Zustand persistence middleware.
+- **Fully Responsive Design**: Tailored experiences for both desktop and mobile using Tailwind CSS.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Setup Instructions
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Prerequisites
+Ensure you have the following installed on your machine:
+- **Node.js** (v18.x or higher recommended)
+- **npm** or **yarn**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Getting Started
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/Vekariyaparas/payment-gateway.git
+   cd payment-gateway
+   ```
 
-## Learn More
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+3. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. **Open the application**:
+   Navigate to [http://localhost:3000](http://localhost:3000) on your browser.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🧠 Assumptions Made
 
-## Deploy on Vercel
+1. **Simulation Logic**: The API endpoint contains synthetic latency and randomization (60% Success, 25% Failure, 15% Timeout) to demonstrate all frontend states effectively.
+2. **Client-Side Timeout**: A custom 6-second client-side timeout utilizing the `AbortController` API is implemented to handle "hanging" server responses.
+3. **Sensitive Data Handling**: In a production environment, CVV and raw PAN should NEVER be sent directly to internal servers unless fully PCI-DSS compliant. In this mock implementation, only the standard payloads (amount, currency, uuid) are realistically processed in the network body for demonstration purposes.
+4. **Local Persistence**: Transaction history persists across page reloads via `localStorage`, tied to the client browser session.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🛠️ Future Improvements (Given More Time)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# payment-gateway
-# payment-gateway
+1. **Robust Unit and E2E Testing**: Integrate `Vitest`/`Jest` for testing hook/util validation logic and `Cypress`/`Playwright` for the checkout flow steps.
+2. **Backend Integration Layer**: Replace the `/api/pay` dummy route with actual Stripe, Braintree, or Razorpay integrations using their respective SDK tokenization methods.
+3. **Internationalization (i18n)**: Add `next-intl` to support multiple currencies with proper regional formatting and languages.
+4. **Web Accessibility (a11y)**: Conduct fully keyboard-accessible navigation improvements, adding ARIA attributes specifically to error states and live-region alerts for screen readers.
+5. **Advanced Fraud Filters**: Implement device fingerprinting or honeypots for enhanced basic fraud protection before calling high-cost payment processors.
+
+---
+Made with ❤️ by Paras Vekariya.
